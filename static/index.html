@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BarProof — Chart inspector</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/app.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="/"
+          ><img
+            src="/static/mark.svg"
+            width="35"
+            height="35"
+            alt=""
+          />BarProof</a
+        >
+        <nav>
+          <button data-page="inspect" class="active">Inspector</button
+          ><button data-page="bench">Benchmark</button
+          ><button data-page="method">How it works</button>
+        </nav>
+        <button id="connection" class="subtle">
+          <i></i><span>Local mode</span><b data-i="down"></b>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="inspect">
+        <div class="intro row">
+          <div>
+            <h1>Chart inspector</h1>
+            <p>Check whether the bars match their printed values.</p>
+          </div>
+          <div class="row actions">
+            <button id="samples">
+              <b data-i="samples"></b>Try a sample<b data-i="down"></b>
+            </button>
+            <button id="upload" class="primary">
+              <b data-i="upload"></b>Upload chart
+            </button>
+          </div>
+        </div>
+        <div class="split">
+          <article class="card visual">
+            <div class="bar row">
+              <div class="row file">
+                <b data-i="image"></b><strong id="filename"></strong>
+              </div>
+              <div class="tabs row">
+                <button data-view="original">Original</button
+                ><button data-view="overlay" class="active">Overlay</button
+                ><button data-view="rebuilt">Rebuilt</button>
+              </div>
+            </div>
+            <div class="canvas"><div id="chart"></div></div>
+            <div class="foot row">
+              <div class="row" id="legend"></div>
+              <button id="expand" class="bare" aria-label="Expand chart">
+                <b data-i="expand"></b>
+              </button>
+            </div>
+          </article>
+          <article
+            class="card aside"
+            id="findings"
+            aria-live="polite"
+          ></article>
+        </div>
+        <article class="card details">
+          <div class="row bar">
+            <div class="row">
+              <h2>Measurements</h2>
+              <span id="count"></span>
+            </div>
+            <div class="row tools">
+              <button class="bare" id="blind">
+                <b data-i="scan"></b>Isolate labels</button
+              ><button class="bare" id="edit">
+                <b data-i="edit"></b>Edit labels</button
+              ><button class="bare" id="export">
+                <b data-i="download"></b>Export JSON
+              </button>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Printed value</th>
+                  <th>Measured</th>
+                  <th>Expected</th>
+                  <th>Difference</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="foot row">
+            <span id="provenance"></span
+            ><button class="bare" id="live">
+              <b data-i="scan"></b>Read with Nemotron
+            </button>
+          </div>
+        </article>
+      </section>
+      <section id="bench" hidden>
+        <div class="intro">
+          <h1>Geometry benchmark</h1>
+          <p>
+            Can the checker identify the exact altered bar and leave
+            proportional charts alone?
+          </p>
+        </div>
+        <article class="card prose">
+          <div id="score"></div>
+          <p>
+            Every run generates 160 charts from fixed seeds. Half have a single
+            bar shortened or stretched by 15–55%. The rest keep every bar
+            proportional. Colors, orientation, compression, scale, background
+            and series length vary.
+          </p>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Input</th>
+                  <th>Clean passed</th>
+                  <th>Altered passed</th>
+                  <th>Abstentions</th>
+                </tr>
+              </thead>
+              <tbody id="scores"></tbody>
+            </table>
+          </div>
+          <h2>What this measures</h2>
+          <p>
+            The geometry engine gets pixels and a known transcript. It must find
+            the right set of bars and flag exactly the altered indices.
+            Abstentions count as failures. This is a synthetic regression test,
+            not an estimate of model accuracy or real-world performance.
+          </p>
+          <p>
+            Reproduce the saved run with
+            <code>uv run python benchmark.py</code>. Evaluate live extraction
+            separately with <code>uv run python evaluate.py --live</code>.
+          </p>
+        </article>
+      </section>
+      <section id="method" hidden>
+        <div class="intro">
+          <h1>How it works</h1>
+          <p>
+            Two readings of the same chart, one from text and one from pixels.
+          </p>
+        </div>
+        <article class="card prose">
+          <h2>1 &nbsp; Read what’s printed</h2>
+          <p>
+            In live mode, the local server sends a normalized image directly to
+            Nebius Token Factory. NVIDIA Nemotron 3.5 Super VL reads the title,
+            unit, baseline, orientation and ordered labels. A separate call
+            reads the numbers cropped from the bar ends without relative length
+            cues. Both readings must agree before a verdict. Check the
+            transcript before acting. Examples start with handwritten labels.
+            You can also enter your own without sending the image to Nebius.
+          </p>
+          <h2>2 &nbsp; Measure the ink independently</h2>
+          <p>
+            OpenCV finds solid rectangles with a common origin and similar
+            thickness. BarProof compares their order and count to the
+            transcript. It looks for a majority that agrees on pixels per unit,
+            using the median ratio of bar length to the value above the
+            baseline.
+          </p>
+          <h2>3 &nbsp; Check the discrepancy</h2>
+          <p>
+            A bar is flagged when its length differs by more than 2 pixels plus
+            4% of its expected length. A nonzero baseline gets its own warning.
+            The rebuilt chart starts at zero and assumes the labels are right.
+            Check the source data before publishing.
+          </p>
+          <h2>Limits</h2>
+          <p>
+            Use one linear series of 3–20 positive bars, with external labels at
+            the tips, equal thickness, a visible baseline and a plain
+            background. Avoid stacked bars, perspective, gradients and broken
+            axes. A distorted majority can mislead the estimate. Consistent
+            proportions say nothing about the truth of the data.
+          </p>
+          <button class="primary" data-page="inspect">Back to inspector</button>
+        </article>
+      </section>
+      <footer class="row">
+        <span>BarProof &nbsp; / &nbsp; Aniket Varshney</span
+        ><span>Local chart review · v1.0</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="row bar">
+        <h2 id="mtitle"></h2>
+        <button id="close" class="bare" aria-label="Close">
+          <b data-i="close"></b>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="busy" hidden>
+      <div><i></i><span></span></div>
+    </div>
+    <input
+      type="file"
+      id="file"
+      accept="image/png,image/jpeg,image/webp"
+      hidden
+    />
+  </body>
+</html>

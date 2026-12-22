@@ -1,0 +1,28 @@
+{
+  "title": "Library visits",
+  "unit": "",
+  "baseline": 0,
+  "layout": "horizontal",
+  "marks": [
+    {
+      "name": "North",
+      "value": 320
+    },
+    {
+      "name": "South",
+      "value": 450
+    },
+    {
+      "name": "Central",
+      "value": 720
+    },
+    {
+      "name": "East",
+      "value": 510
+    },
+    {
+      "name": "West",
+      "value": 640
+    }
+  ]
+}

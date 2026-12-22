@@ -1,0 +1,32 @@
+{
+  "title": "Monthly revenue",
+  "unit": "$k",
+  "baseline": 0,
+  "layout": "vertical",
+  "marks": [
+    {
+      "name": "Jan",
+      "value": 24
+    },
+    {
+      "name": "Feb",
+      "value": 32
+    },
+    {
+      "name": "Mar",
+      "value": 28
+    },
+    {
+      "name": "Apr",
+      "value": 36
+    },
+    {
+      "name": "May",
+      "value": 40
+    },
+    {
+      "name": "Jun",
+      "value": 44
+    }
+  ]
+}

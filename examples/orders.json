@@ -1,0 +1,32 @@
+{
+  "title": "Orders shipped",
+  "unit": "",
+  "baseline": 0,
+  "layout": "vertical",
+  "marks": [
+    {
+      "name": "Week 1",
+      "value": 45
+    },
+    {
+      "name": "Week 2",
+      "value": 50
+    },
+    {
+      "name": "Week 3",
+      "value": 68
+    },
+    {
+      "name": "Week 4",
+      "value": 77
+    },
+    {
+      "name": "Week 5",
+      "value": 66
+    },
+    {
+      "name": "Week 6",
+      "value": 84
+    }
+  ]
+}

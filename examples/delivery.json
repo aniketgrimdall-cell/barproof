@@ -1,0 +1,28 @@
+{
+  "title": "On-time deliveries",
+  "unit": "%",
+  "baseline": 80,
+  "layout": "vertical",
+  "marks": [
+    {
+      "name": "Mon",
+      "value": 84
+    },
+    {
+      "name": "Tue",
+      "value": 88
+    },
+    {
+      "name": "Wed",
+      "value": 87
+    },
+    {
+      "name": "Thu",
+      "value": 90
+    },
+    {
+      "name": "Fri",
+      "value": 86
+    }
+  ]
+}

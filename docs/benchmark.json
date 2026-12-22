@@ -1,0 +1,31 @@
+{
+  "cases": 160,
+  "passed": 160,
+  "failed_ids": [],
+  "groups": {
+    "Vertical \u00b7 PNG": {
+      "clean": 20,
+      "distorted": 20,
+      "total": 40,
+      "abstained": 0
+    },
+    "Horizontal \u00b7 PNG": {
+      "clean": 20,
+      "distorted": 20,
+      "total": 40,
+      "abstained": 0
+    },
+    "Vertical \u00b7 JPEG": {
+      "clean": 20,
+      "distorted": 20,
+      "total": 40,
+      "abstained": 0
+    },
+    "Horizontal \u00b7 JPEG": {
+      "clean": 20,
+      "distorted": 20,
+      "total": 40,
+      "abstained": 0
+    }
+  }
+}
